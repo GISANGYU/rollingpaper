@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>심한수 교수님 — 스승의 날 롤링페이퍼</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-1: #fff5ec;
+        --bg-2: #ffe7e1;
+        --bg-3: #ffd6d6;
+        --ink: #3a2520;
+        --ink-soft: #6b4a44;
+        --accent: #c43756;
+        --accent-soft: #ff8aa3;
+        --paper: #fffdf6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background:
+          radial-gradient(ellipse at 20% 0%, #fff1e6 0%, transparent 55%),
+          radial-gradient(ellipse at 90% 10%, #ffe2ea 0%, transparent 50%),
+          linear-gradient(
+            180deg,
+            var(--bg-1) 0%,
+            var(--bg-2) 60%,
+            var(--bg-3) 100%
+          );
+        color: var(--ink);
+        font-family: 'Gowun Batang', 'Noto Serif KR', serif;
+        min-height: 100%;
+        overflow-x: hidden;
+      }
+
+      /* ===== Subtle floating petals in the background ===== */
+      .petal {
+        position: fixed;
+        top: -40px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50% 10% 50% 10%;
+        background: linear-gradient(135deg, #ffb3c4, #ff7090);
+        opacity: 0.55;
+        pointer-events: none;
+        z-index: 0;
+        animation: fall linear infinite;
+        filter: blur(0.3px);
+      }
+      @keyframes fall {
+        0% {
+          transform: translateY(-40px) translateX(0) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(110vh) translateX(80px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* ===== Header ===== */
+      header.hero {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 80px 24px 40px;
+      }
+      .hero .eyebrow {
+        display: inline-block;
+        font-family: 'Nanum Pen Script', cursive;
+        color: var(--accent);
+        font-size: clamp(20px, 2.2vw, 28px);
+        letter-spacing: 0.15em;
+        margin-bottom: 14px;
+        transform: rotate(-2deg);
+      }
+      .hero .eyebrow::before,
+      .hero .eyebrow::after {
+        content: '✿';
+        margin: 0 12px;
+        opacity: 0.7;
+      }
+      .hero h1 {
+        font-family: 'Gowun Batang', serif;
+        font-weight: 700;
+        font-size: clamp(32px, 5.4vw, 64px);
+        line-height: 1.25;
+        margin: 0;
+        color: var(--ink);
+        text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6);
+      }
+      .hero h1 .accent {
+        color: var(--accent);
+        position: relative;
+        white-space: nowrap;
+      }
+      .hero h1 .accent::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 8px;
+        background: rgba(255, 138, 163, 0.35);
+        border-radius: 4px;
+        z-index: -1;
+      }
+      .hero p.subtitle {
+        margin: 28px auto 0;
+        max-width: 640px;
+        font-size: clamp(15px, 1.6vw, 19px);
+        line-height: 1.9;
+        color: var(--ink-soft);
+      }
+      .hero .date {
+        margin-top: 24px;
+        font-family: 'Nanum Pen Script', cursive;
+        font-size: clamp(18px, 2vw, 24px);
+        color: var(--accent);
+        letter-spacing: 0.1em;
+      }
+      .hero .carnation {
+        font-size: clamp(40px, 6vw, 64px);
+        margin-bottom: 8px;
+        display: block;
+        animation: bloom 3s ease-in-out infinite;
+      }
+      @keyframes bloom {
+        0%,
+        100% {
+          transform: scale(1) rotate(-3deg);
+        }
+        50% {
+          transform: scale(1.08) rotate(3deg);
+        }
+      }
+
+      /* ===== Divider ===== */
+      .divider {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        margin: 16px 0 48px;
+        color: var(--accent-soft);
+        letter-spacing: 1em;
+        font-size: 12px;
+      }
+      .divider::before,
+      .divider::after {
+        content: '';
+        display: inline-block;
+        width: 80px;
+        height: 1px;
+        background: var(--accent-soft);
+        vertical-align: middle;
+        margin: 0 16px;
+      }
+
+      /* ===== Rolling paper section ===== */
+      section.board {
+        position: relative;
+        z-index: 2;
+        max-width: 1560px;
+        margin: 0 auto;
+        padding: 24px 24px 120px;
+      }
+      .board-title {
+        text-align: center;
+        margin-bottom: 36px;
+      }
+      .board-title h2 {
+        font-family: 'Gowun Batang', serif;
+        font-size: clamp(22px, 2.8vw, 32px);
+        margin: 0 0 8px;
+        color: var(--ink);
+      }
+      .board-title p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: clamp(13px, 1.4vw, 15px);
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 48px 44px;
+        align-items: start;
+      }
+
+      .card {
+        position: relative;
+        padding: 26px 22px 22px;
+        border-radius: 4px;
+        background: var(--paper);
+        box-shadow:
+          0 14px 28px rgba(120, 40, 60, 0.14),
+          0 4px 10px rgba(120, 40, 60, 0.1),
+          inset 0 0 0 1px rgba(0, 0, 0, 0.03);
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        transform: rotate(var(--tilt, 0deg));
+        transition:
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.35s ease;
+        animation: cardIn 0.7s var(--delay, 0s) cubic-bezier(0.22, 1, 0.36, 1)
+          backwards;
+      }
+      .card:hover {
+        transform: rotate(0deg) translateY(-6px) scale(1.03);
+        box-shadow:
+          0 22px 40px rgba(120, 40, 60, 0.22),
+          0 8px 16px rgba(120, 40, 60, 0.15);
+        z-index: 3;
+      }
+      @keyframes cardIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px) rotate(var(--tilt, 0deg)) scale(0.92);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1);
+        }
+      }
+
+      /* Paper variants — different pastel tints */
+      .card.c1 {
+        background: linear-gradient(180deg, #fffdf6 0%, #fff4e8 100%);
+      }
+      .card.c2 {
+        background: linear-gradient(180deg, #fff6fa 0%, #ffe2ed 100%);
+      }
+      .card.c3 {
+        background: linear-gradient(180deg, #f6fbff 0%, #e3effb 100%);
+      }
+      .card.c4 {
+        background: linear-gradient(180deg, #fdfff5 0%, #ecf6dc 100%);
+      }
+      .card.c5 {
+        background: linear-gradient(180deg, #fff9f5 0%, #ffe6d4 100%);
+      }
+      .card.c6 {
+        background: linear-gradient(180deg, #fbf5ff 0%, #ecd9fb 100%);
+      }
+
+      /* Tape sticker on top */
+      .card::before {
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-3deg);
+        width: 78px;
+        height: 22px;
+        background: rgba(255, 220, 130, 0.55);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        border-left: 1px dashed rgba(0, 0, 0, 0.06);
+        border-right: 1px dashed rgba(0, 0, 0, 0.06);
+      }
+      .card:nth-child(3n)::before {
+        background: rgba(255, 170, 180, 0.55);
+      }
+      .card:nth-child(3n + 1)::before {
+        background: rgba(180, 220, 255, 0.55);
+      }
+
+      .card .message {
+        flex: 1;
+        font-family: 'Gaegu', 'Gowun Batang', sans-serif;
+        font-size: 18px;
+        line-height: 1.7;
+        color: var(--ink);
+        white-space: pre-line;
+        margin-bottom: 16px;
+        word-break: keep-all;
+      }
+      .card .message.handwritten {
+        font-family: 'Nanum Pen Script', cursive;
+        font-size: 22px;
+        line-height: 1.55;
+      }
+
+      .card .signature {
+        align-self: flex-end;
+        font-family: 'Nanum Pen Script', cursive;
+        color: var(--accent);
+        font-size: 20px;
+        letter-spacing: 0.05em;
+      }
+      .card .signature::before {
+        content: 'from. ';
+        color: var(--ink-soft);
+        font-family: 'Gowun Batang', serif;
+        font-size: 14px;
+        margin-right: 4px;
+      }
+
+      /* Placeholder state — for empty cards waiting on data */
+      .card.placeholder .message {
+        color: rgba(0, 0, 0, 0.18);
+        font-style: italic;
+      }
+      .card.placeholder .signature {
+        color: rgba(0, 0, 0, 0.2);
+      }
+
+      /* Footer */
+      footer {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 40px 24px 60px;
+        color: var(--ink-soft);
+        font-size: 13px;
+        letter-spacing: 0.1em;
+      }
+      footer .heart {
+        color: var(--accent);
+      }
+
+      /* Mobile tweaks */
+      @media (max-width: 480px) {
+        header.hero {
+          padding: 56px 20px 28px;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        .divider::before,
+        .divider::after {
+          width: 40px;
+          margin: 0 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating petals (decorative) -->
+    <div
+      class="petal"
+      style="left: 8%; animation-duration: 14s; animation-delay: 0s"
+    ></div>
+    <div
+      class="petal"
+      style="
+        left: 22%;
+        animation-duration: 18s;
+        animation-delay: 3s;
+        background: linear-gradient(135deg, #ffd3a0, #ff9c6a);
+      "
+    ></div>
+    <div
+      class="petal"
+      style="left: 40%; animation-duration: 16s; animation-delay: 1.5s"
+    ></div>
+    <div
+      class="petal"
+      style="
+        left: 55%;
+        animation-duration: 20s;
+        animation-delay: 5s;
+        background: linear-gradient(135deg, #ffc8d8, #ff5e85);
+      "
+    ></div>
+    <div
+      class="petal"
+      style="left: 70%; animation-duration: 15s; animation-delay: 2s"
+    ></div>
+    <div
+      class="petal"
+      style="
+        left: 85%;
+        animation-duration: 19s;
+        animation-delay: 6s;
+        background: linear-gradient(135deg, #ffe0ad, #ffa770);
+      "
+    ></div>
+    <div
+      class="petal"
+      style="left: 95%; animation-duration: 17s; animation-delay: 4s"
+    ></div>
+
+    <header class="hero">
+      <span class="carnation">🌸</span>
+      <div class="eyebrow">Teacher's Day · 2026.05.15</div>
+      <h1>
+        <span class="accent">심한수 교수님</span><br />
+        항상 감사드립니다!
+      </h1>
+      <p class="subtitle">
+        가르쳐 주신 한 마디 한 마디가 저희에게 큰 길잡이가 되었습니다.<br />
+        스승의 날을 맞아 저희 반 학우들의 마음을 모아 작은 롤링페이퍼를
+        전합니다.
+      </p>
+      <div class="date">— 계원예술대학교DMD · 2026년 스승의 날 —</div>
+    </header>
+
+    <div class="divider">ROLLING&nbsp;PAPER</div>
+
+    <section class="board">
+      <div class="board-title">
+        <h2>우리 반의 마음을 담아</h2>
+        <!-- <p>카드를 호버하면 더 잘 보여요 · Hover a card to read</p> -->
+      </div>
+
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <footer>
+      Made with <span class="heart">♥</span> by 계원예술대학교 ·
+      디지털미디어디자인과 <br /><span
+        style="font-weight: bold; font-size: 16px; line-height: 40px"
+        >-프로그래밍반 일동-</span
+      >
+    </footer>
+
+    <script>
+      const messages = [
+        {
+          name: '이연주',
+          text: '안녕하세요 교수님\n언제나 멋진 가르침 주셔서 감사합니다!\n아직 많이 부족하지만 교수님의 지도 덕분에 한 단계 더 성장할 수 있었습니다. 교수님의 가르침이 헛되지 않도록 앞으로 더 노력하겠습니다.\n항상 감사합니다 늘 건강하세요 교수님!\n\n- 연주 올림 -',
+        },
+        {
+          name: '김준아',
+          text: '교수님 스승의 날 축하드립니다!\n막막했던 실감미디어 수업이었지만, 교수님 덕분에 모르는 코드를 끝까지 파헤쳐 제 것으로 만드는 즐거움을 알게 되었습니다.\n유니티가 가끔 저를 힘들게 해도(ㅠㅠ) 포기하지 않고 끝까지 노력해서 멋진 기말 과제로 완주하겠습니다! 감사합니다\n\n- 김준아 올림',
+        },
+        {
+          name: '이유정',
+          text: '교수님, 항상 진심으로 수업해주시고 많은 것을 알려주셔서 감사합니다.\n수업을 따라가며 제 실력이 아직 많이 부족하다는 걸 느끼기도 했지만, 그만큼 더 열심히 해야겠다는 동기도 얻을 수 있었습니다.\n감사합니다 교수님!\n\n- 이유정 올림 -',
+          style: 'handwritten',
+        },
+        {
+          name: '김다윤',
+          text: '1학년 초반 수업을 듣고 프로그래밍에 흥미를 가져 결국 세부전공까지 하게 되었습니다.\n교수님의 가르침에 완벽히 따라가는 학생은 아니지만, 항상 교수님의 가르침에 감사하고 있습니다.\n언젠가는 꼭.. 교수님의 가르침에 부응하는 학생이 될 그날까지 열심히 정진하겠습니다 감사드립니다!!',
+        },
+        {
+          name: '정혜진',
+          text: '교수님의 강의를 1학년에 이어 2학년에도 듣게 되어 영광입니다...\n항상 감사드립니다. 정말.. 많이 부족하지만 늘 최선을 다하겠습니다.\n교수님의 가르침을 받으며 개발자로 차근차근 성장하는 모습!! 꼭 보여드릴 수 있도록 열정적으로 배우겠습니다. 감사합니다.\n\n- 혜진 -',
+        },
+        {
+          name: '고예범',
+          text: '안녕하세요 교수님! 프로그래밍 전공 고예범입니다.\n작년에 유니티를 처음 접하게 되었는데 교수님께서 잘 가르쳐주신 덕분에 흥미를 얻어서 프로그래밍 전공까지 선택하게 되었습니다.\n아직은 한없이 부족하지만 끝까지 노력해서 가까운 미래에 좋은 소식 전해드리도록 노력하겠습니다! 감사합니다!\n\n- 고예범 올림',
+          style: 'handwritten',
+        },
+        {
+          name: '최송주',
+          text: '교수님 늘 유니티 최선을 다해 가르쳐주셔서 감사합니다.\n교수님의 가르침에 비하여 너무 부족한 실력이라 부끄럽지만 포기하지 않고 열심히 배우도록 하겠습니다.\n항상 학생들이 끝까지 따라올 수 있도록 열정적으로 수업해주셔서 감사드립니다. 앞으로 더 성장한 모습 보여드릴 수 있도록 노력하겠습니다! 늘 감사합니다 교수님!\n\n- 송주 올림 -',
+        },
+        {
+          name: '유기상',
+          text: '교수님 안녕하세요!\n항상 열정적으로 가르쳐주시고 학생들 한 명 한 명 신경 써주셔서 감사합니다.\n수업을 들으면서 아직 많이 부족하다는 걸 느끼지만, 교수님 덕분에 끝까지 고민하고 해결해보려는 태도를 배우고 있습니다.\n앞으로도 교수님의 가르침 잊지 않고 더 성장하는 모습 보여드릴 수 있도록 노력하겠습니다.\n항상 감사합니다 교수님!!',
+          style: 'handwritten',
+        },
+        {
+          name: '임소윤',
+          text: '교수님 수업으로 저희들에게 최선을 다해 수업을 하신다는 점과 앞으로 졸업까지 가르칠 유니티 수업에 대해 감사드립니다.\n다음 2학기에도 좋은 수업으로 맞이하길 기대하겠습니다',
+        },
+        {
+          name: '김예령',
+          text: '교수님 스승의 날 축하드립니다\n교수님을 뵈면 정말 교수님 그 자체같이 컴퓨터를 파고 드시는 것 같아서 신기함다\n많은 가르침 감사합니다!! 앞으로도 잘 배워보겠습니다',
+        },
+      ];
+
+      // ---- 렌더링 ----
+      const tilts = [-3, -2, -1.2, 1, 1.8, 2.6, -2.4, 1.4, -1.6, 2.2];
+      const colorVariants = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'];
+
+      const cardsEl = document.getElementById('cards');
+
+      function renderCards(items) {
+        cardsEl.innerHTML = '';
+        items.forEach((item, i) => {
+          const card = document.createElement('article');
+          const color = colorVariants[i % colorVariants.length];
+          const tilt = tilts[i % tilts.length];
+          const delay = (i * 0.07).toFixed(2) + 's';
+          const isEmpty = !item.text || !item.text.trim();
+
+          card.className = `card ${color}${isEmpty ? ' placeholder' : ''}`;
+          card.style.setProperty('--tilt', tilt + 'deg');
+          card.style.setProperty('--delay', delay);
+
+          const msgClass =
+            item.style === 'handwritten' ? 'message handwritten' : 'message';
+          const text = isEmpty ? '메시지를 기다리고 있어요…' : item.text;
+          const name = item.name || 'OOO';
+
+          card.innerHTML = `
+        <div class="${msgClass}">${escapeHtml(text)}</div>
+        <div class="signature">${escapeHtml(name)}</div>
+      `;
+          cardsEl.appendChild(card);
+        });
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      renderCards(messages);
+    </script>
+  </body>
+</html>
